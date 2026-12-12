@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Receipt Scanner - Secrets
+.env.*
+!.env.example
+
+# Google Cloud credentials
+application_default_credentials.json
+*service-account*.json
+credentials/
+secrets/
+
+# IDE
+.vscode/
+.idea/
