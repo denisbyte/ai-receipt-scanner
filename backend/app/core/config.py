@@ -1,5 +1,5 @@
 from pathlib import Path
-
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -20,6 +20,16 @@ class Settings(BaseSettings):
     POSTGRES_USER: str
     POSTGRES_PASSWORD: str
     POSTGRES_DB: str
+
+    # Configuration de l'authentification JWT
+    JWT_SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+
+    # Compte administrateur initial
+    ADMIN_EMAIL: str
+    ADMIN_PASSWORD: str = Field(min_length=12)
 
     model_config = SettingsConfigDict(
         env_file=ROOT_DIR / ".env",
