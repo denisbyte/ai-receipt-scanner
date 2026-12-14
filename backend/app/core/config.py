@@ -27,9 +27,32 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
+    # Configuration Google Cloud
+    GOOGLE_CLOUD_PROJECT: str
+    GOOGLE_CLOUD_LOCATION: str = "global"
+    GCS_BUCKET_NAME: str
+
+    # Configuration des LLM locaux
+    OLLAMA_BASE_URL: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = "llama3.2:3b"
+    OLLAMA_JUDGE_MODEL: str = "deepseek-r1:7b"
+        
+
+    # Configuration Langfuse
+    LANGFUSE_PUBLIC_KEY: str = ""
+    LANGFUSE_SECRET_KEY: str = ""
+    LANGFUSE_HOST: str = "https://cloud.langfuse.com"
+
+    # Configuration des fichiers
+    MAX_UPLOAD_SIZE_MB: int = 5
+
+
+
     # Compte administrateur initial
     ADMIN_EMAIL: str
     ADMIN_PASSWORD: str = Field(min_length=12)
+
+
 
     model_config = SettingsConfigDict(
         env_file=ROOT_DIR / ".env",

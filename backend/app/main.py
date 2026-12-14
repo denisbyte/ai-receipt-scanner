@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.db.init_db import init_db
-from app.api.routes import auth, users
+from app.api.routes import auth, users, receipts
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -28,8 +28,13 @@ app.include_router(
     prefix=settings.API_PREFIX,
 )
 
+app.include_router(
+    receipts.router,
+    prefix=settings.API_PREFIX,
+)
 
 @app.get("/health", tags=["Santé"])
 def health():
     return {"status": "ok"}
+
 

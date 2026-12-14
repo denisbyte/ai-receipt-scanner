@@ -1,0 +1,57 @@
+[
+  {
+    "id": "receipt_001",
+    "ocr_text": "CARREFOUR\n12/12/2026\nPain 1.20 EUR\nLait 2.30 EUR\nTOTAL TTC 3.50 EUR",
+    "expected": {
+      "merchant_name": "CARREFOUR",
+      "purchase_date": "2026-12-12",
+      "currency": "EUR",
+      "total": 3.50,
+      "items": [
+        {
+          "label": "Pain",
+          "line_total": 1.20
+        },
+        {
+          "label": "Lait",
+          "line_total": 2.30
+        }
+      ]
+    }
+  },
+  {
+    "id": "receipt_002",
+    "ocr_text": "AUCHAN\n13/12/2026\n2 x Riz 2.50 EUR = 5.00 EUR\nTOTAL HT 4.74 EUR\nTVA 0.26 EUR\nTOTAL TTC 5.00 EUR",
+    "expected": {
+      "merchant_name": "AUCHAN",
+      "purchase_date": "2026-12-13",
+      "currency": "EUR",
+      "subtotal": 4.74,
+      "tax_total": 0.26,
+      "total": 5.00,
+      "items": [
+        {
+          "label": "Riz",
+          "quantity": 2,
+          "unit_price": 2.50,
+          "line_total": 5.00
+        }
+      ]
+    }
+  },
+  {
+    "id": "receipt_003",
+    "ocr_text": "LIDL\nPommes 2.40 EUR\nNET A PAYER 2.40 EUR",
+    "expected": {
+      "merchant_name": "LIDL",
+      "currency": "EUR",
+      "total": 2.40,
+      "items": [
+        {
+          "label": "Pommes",
+          "line_total": 2.40
+        }
+      ]
+    }
+  }
+]
