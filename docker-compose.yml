@@ -1,0 +1,44 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    container_name: receipt-backend
+
+    network_mode: host
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_HOST: localhost
+      OLLAMA_BASE_URL: http://localhost:11434
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/gcp.json
+
+    volumes:
+      - ${GCP_CREDENTIALS_PATH:?Variable GCP manquante}:/run/secrets/gcp.json:ro
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+
+    container_name: receipt-frontend
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      API_URL: http://host.docker.internal:8000/api/v1
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
